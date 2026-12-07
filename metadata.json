@@ -1,0 +1,6 @@
+{
+  "name": "Elixy Town",
+  "description": "Multiplayer 2D Pixel-Art Life Simulation",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
