@@ -53,6 +53,63 @@ function escapeHtml(value: string): string {
 
 function buildConfirmationEmail(recipientEmail: string) {
   const safeEmail = escapeHtml(recipientEmail);
+  const baseUrl = (process.env.SITE_URL || 'https://elixytown.xyz').replace(/\/+$/, '');
+  const bgImageUrl = `${baseUrl}/assets/settler-sprite.png`;
+  const subject = 'Elixy Town Waitlist - Welcome to Elixy Town';
+
+  const text = [
+    'Elixy Town Waitlist',
+    'Welcome to Elixy Town',
+    '',
+    `Your Greenfield prototype waitlist plot has been reserved for ${recipientEmail}.`,
+    '',
+    'Arrive in Greenfield with a modest homestead. Farm, craft, trade with Elixel coins, and explore Wildwood, Harbor Bay, and Stonehill - all straight from your browser.',
+    '',
+    'Early settlers are invited in small waves to test multiplayer movement, farming, crafting, and town life.',
+    '',
+    'No spam - only playable prototype invites.',
+    'Elixy Town',
+  ].join('\n');
+
+  const html = `<!doctype html>
+<html lang="en">
+  <body style="margin:0;padding:24px;background-color:#1A1C1A;color:#F3F5EC;font-family:Arial,Helvetica,sans-serif;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;margin:0 auto;background-color:#242624;border:1px solid #6B854A;border-radius:12px;overflow:hidden;">
+      <tr>
+        <td style="height:4px;background-color:#F27D16;font-size:0;line-height:0;">&nbsp;</td>
+      </tr>
+      <tr>
+        <td background="${bgImageUrl}" style="background-color:#242624;background-image:url('${bgImageUrl}');background-repeat:no-repeat;background-position:right 14px bottom 8px;background-size:185px auto;">
+          <div style="padding:28px 28px 26px 28px;background-color:rgba(26,28,26,0.74);">
+            <p style="margin:0 0 8px 0;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#FF9D42;font-weight:bold;">
+              Elixy Town Waitlist
+            </p>
+            <h1 style="margin:0 0 14px 0;font-size:24px;line-height:1.25;color:#F3F5EC;">
+              Welcome to Elixy Town
+            </h1>
+            <p style="margin:0 0 14px 0;font-size:15px;line-height:1.6;color:#D4DDD0;">
+              Your plot reservation is confirmed for <strong style="color:#F3F5EC;">${safeEmail}</strong>.
+            </p>
+            <p style="margin:0 0 18px 0;font-size:15px;line-height:1.6;color:#D4DDD0;">
+              Arrive in Greenfield with a modest homestead. Farm, craft, trade with Elixel coins, and explore Wildwood, Harbor Bay, and Stonehill - all straight from your browser.
+            </p>
+            <div style="padding:14px 16px;background-color:rgba(38,74,49,0.88);border:1px solid #6B854A;border-radius:8px;">
+              <p style="margin:0;font-size:14px;line-height:1.5;color:#F3F5EC;">
+                Early settlers are invited in small waves to test multiplayer movement, farming, crafting, and town life.
+              </p>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`;
+
+  return { subject, text, html };
+}
+
+function buildLegacyConfirmationEmail(recipientEmail: string) {
+  const safeEmail = escapeHtml(recipientEmail);
   const subject = 'Your Greenfield Plot Reservation — Elixy Town';
 
   const text = [
